@@ -2,6 +2,7 @@ import asyncio
 import logging
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from weakref import WeakValueDictionary
 
 from langgraph.graph import END, START, StateGraph
 from typing_extensions import TypedDict
@@ -23,9 +24,12 @@ class SearchState(TypedDict, total=False):
 
 class Retrieval:
     """One GPU worker per service. Each query keeps its own two ranked lists."""
-    def __init__(self, settings, model):
+    def __init__(self, settings, model, cache=None):
         self.settings = settings
         self.model = model
+        self.cache = cache
+        # Waiting callers retain their lock. Unused keys disappear automatically.
+        self.cache_locks = WeakValueDictionary()
         self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="milvus-bge")
         self.client = self.encoder = self.reranker = None
         builder = StateGraph(SearchState)
@@ -92,6 +96,23 @@ class Retrieval:
         return [], list(dict.fromkeys(choices))[:3]
 
     async def search(self, query, collection, names=()):
+        names = tuple(names)
+        if self.cache is None or not self.cache.enabled:
+            return await self._search_uncached(query, collection, names)
+
+        key = self.cache.key(query, collection, names)
+        lock = self.cache_locks.setdefault(key, asyncio.Lock())
+        async with lock:
+            hits = await self.cache.get(key)
+            if hits is not None:
+                log.info("retrieval_cache hit key=%s", key)
+                return hits
+            log.info("retrieval_cache miss key=%s", key)
+            hits = await self._search_uncached(query, collection, names)
+            await self.cache.put(key, hits)
+            return hits
+
+    async def _search_uncached(self, query, collection, names):
         if not await self.run(self.populated, collection):
             return []
         

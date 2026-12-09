@@ -24,3 +24,9 @@ class Settings(BaseSettings):
     bge_reranker_large: str = "BAAI/bge-reranker-large"
     bge_device: str = "cpu"
     rerank_min_score: float = Field(0.5, ge=0, le=1)
+    redis_url: SecretStr = SecretStr("redis://127.0.0.1:6379/0")
+    retrieval_cache_enabled: bool = True
+    retrieval_cache_ttl: int = Field(3600, gt=0)
+    retrieval_cache_timeout: float = Field(0.2, gt=0)
+    retrieval_cache_kb_version: str = Field("v1", min_length=1)
+    retrieval_cache_version: str = Field("v1", min_length=1)
