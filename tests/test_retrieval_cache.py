@@ -49,7 +49,7 @@ class CacheApiTests(unittest.TestCase):
         model = SimpleNamespace(complete=AsyncMock(return_value={
             "answer": "质量问题退货运费由商家承担。", "used": [0], "complete": True,
         }))
-        with patch("knowledge.core.deps.Settings", return_value=settings), \
+        with patch("knowledge.core.deps.get_settings", return_value=settings), \
              patch("knowledge.core.deps.RetrievalCache", return_value=cache), \
              patch("knowledge.core.deps.Retrieval", return_value=retrieval), \
              patch("knowledge.core.deps.AnswerModel", return_value=model), TestClient(app) as client:
@@ -168,7 +168,8 @@ class RetrievalCacheTests(unittest.IsolatedAsyncioTestCase):
     async def test_lifespan_closes_resources_even_when_graph_initialization_fails(self):
         cache = SimpleNamespace(close=AsyncMock())
         retrieval = SimpleNamespace(close=lambda: None)
-        with patch("knowledge.core.deps.RetrievalCache", return_value=cache), \
+        with patch("knowledge.core.deps.get_settings", return_value=self.settings), \
+             patch("knowledge.core.deps.RetrievalCache", return_value=cache), \
              patch("knowledge.core.deps.Retrieval", return_value=retrieval), \
              patch.object(retrieval, "close") as close, \
              patch("knowledge.core.deps.build_graph", side_effect=RuntimeError("initialization failed")):

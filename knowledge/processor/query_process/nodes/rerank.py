@@ -188,9 +188,9 @@ class RerankNode(BaseNode):
 # ================================================================== #
 
 if __name__ == "__main__":
-    from dotenv import load_dotenv
+    from knowledge.core.settings import load_project_env
 
-    load_dotenv()
+    load_project_env()
     setup_logging()
 
     print("=" * 60)

@@ -13,7 +13,9 @@ os.environ["LANGCHAIN_TRACING_V2"] = "false"
 
 from langgraph.graph import StateGraph, END
 from langgraph.graph.state import CompiledStateGraph
-from dotenv import load_dotenv
+from knowledge.core.settings import load_project_env
+
+load_project_env()
 
 from knowledge.processor.query_process.state import QueryGraphState
 from knowledge.processor.query_process.nodes.answer_output import AnswerOutputNode
@@ -23,8 +25,6 @@ from knowledge.processor.query_process.nodes.hyde_search import HyDeSearchNode
 from knowledge.processor.query_process.nodes.rrf import RrfNode
 from knowledge.processor.query_process.nodes.rerank import RerankNode
 from knowledge.processor.query_process.nodes.web_search_mcp import WebSearchMcpNode
-# 加载环境变量
-load_dotenv()
 
 
 def route_after_item_confirm(state: QueryGraphState) -> bool:

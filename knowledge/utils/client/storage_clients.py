@@ -2,7 +2,10 @@ import logging
 import threading
 from typing import Optional
 
-from dotenv import load_dotenv
+from knowledge.core.settings import load_project_env
+
+load_project_env()
+
 from minio import Minio
 from pymilvus import MilvusClient
 from pymongo import MongoClient
@@ -10,7 +13,6 @@ from pymongo.database import Database
 from knowledge.utils.client.base import BaseClientManager
 
 logger = logging.getLogger(__name__)
-load_dotenv()
 
 
 class StorageClients(BaseClientManager):

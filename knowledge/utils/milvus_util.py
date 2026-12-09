@@ -4,9 +4,9 @@ import logging
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
-from dotenv import load_dotenv
+from knowledge.core.settings import load_project_env
 
-load_dotenv()
+load_project_env()
 
 from typing import Optional, List, Tuple, Any, Dict
 from pymilvus import MilvusClient, WeightedRanker, AnnSearchRequest

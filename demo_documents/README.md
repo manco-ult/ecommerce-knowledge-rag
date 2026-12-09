@@ -8,7 +8,7 @@
 
 ## 重新导入
 
-在 WSL 中执行以下命令。脚本读取知识查询项目的配置，复用同级文档导入项目的切片、BGE-M3 向量化和入库逻辑，一次加载模型处理全部资料。
+在 WSL 中执行以下命令。脚本先读取知识查询项目根目录的 .env，再导入 PyMilvus，复用同级文档导入项目的切片、BGE-M3 向量化和入库逻辑，一次加载模型处理全部资料。
 
 ```bash
 cd /path/to/knowledge-service-backend
@@ -16,6 +16,14 @@ python demo_documents/import_demo_documents.py
 ```
 
 政策文档写入 POLICY_COLLECTION，使用说明写入 CHUNKS_COLLECTION，商品名称写入 ITEM_NAME_COLLECTION。集合名来自知识查询项目的配置，包含本机 .env 的覆盖值。脚本同时清除这两个文档集合对应的 Redis 检索结果缓存。
+
+查询服务和本导入脚本共用 knowledge/core/settings.py。配置优先级为代码显式传参、项目 .env、进程环境变量、默认值。项目 .env 中的同名配置优先，可以避免依赖库导入时读取其他目录的配置文件而改变连接目标。服务通过 get_settings() 在每个进程中复用配置，修改 .env 后需重启服务。
+
+本机 .env 已配置 OPENAI_API_KEY、LLM_BASE_URL、LLM_MODEL，以及政策、手册和商品名称集合。常规查询服务可从知识项目目录执行以下命令，使用同一份配置。
+
+```bash
+python -m uvicorn knowledge.app:app --host 127.0.0.1 --port 8001
+```
 
 相同文件重复导入使用内容哈希和确定的主键覆盖原有分片。若修改源文档，内容哈希会变化，原文档版本仍会保留，可根据导入记录定位旧版本。测试资料与后续正式资料的替换需要核对文档版本。
 
@@ -41,3 +49,5 @@ python demo_documents/import_demo_documents.py
 本机知识查询配置对应的集合为 kb_policies_v1、kb_chunks、kb_item_names。已写入九条政策分片、六条手册分片、六条商品名称向量，稠密向量维度为 1024，同时保留稀疏向量。
 
 使用真实知识查询接口、模型、BGE-M3、Milvus、重排和 Redis 完成十四个问答样例，全部返回 HTTP 200、answered 和文档来源。样例包含六种商品，以及质量问题退货和七天无理由退货的不同追问。问题、回答和来源保存在 [validation_results.json](./validation_results.json)。验收通过 TestClient 调用知识 API，测试过程没有监听服务端口。
+
+2026-12-09 修正配置加载后，另以常规启动方式联调 Vite、客服服务、知识服务和电商业务服务。政策问答、跨用户相同问题、商品卡片后的手册追问及历史读写均通过，日志确认 Redis 命中。配置在先后导入 PyMilvus、切换工作目录时保持一致。WSL 中开启真实模型与 Redis 测试后的二十项测试全部通过。本轮联调进程和独立测试用户的聊天记录已清理。

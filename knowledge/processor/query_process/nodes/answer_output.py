@@ -204,10 +204,10 @@ class AnswerOutputNode(BaseNode):
 
 
 if __name__ == "__main__":
-    from dotenv import load_dotenv
+    from knowledge.core.settings import load_project_env
     import json
 
-    load_dotenv()
+    load_project_env()
 
     from knowledge.processor.query_process.base import setup_logging
     setup_logging()

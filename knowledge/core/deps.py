@@ -2,7 +2,7 @@ from contextlib import AsyncExitStack, asynccontextmanager
 
 import httpx
 
-from knowledge.core.settings import Settings
+from knowledge.core.settings import get_settings
 from knowledge.processor.query_process.v1_graph import build_graph
 from knowledge.services.commerce import CommerceReader
 from knowledge.services.model import AnswerModel
@@ -12,7 +12,7 @@ from knowledge.services.retrieval_cache import RetrievalCache
 
 @asynccontextmanager
 async def lifespan(app):
-    settings = Settings()
+    settings = get_settings()
     app.state.settings = settings
     async with AsyncExitStack() as resources:
         http = await resources.enter_async_context(httpx.AsyncClient())

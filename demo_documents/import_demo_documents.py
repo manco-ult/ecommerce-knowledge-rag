@@ -7,9 +7,6 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pymilvus import DataType, MilvusClient
-from redis import Redis
-
 CORPUS = Path(__file__).resolve().parent
 QUERY_ROOT = CORPUS.parent
 IMPORT_ROOT = QUERY_ROOT.parent / "knowledge-import-backend"
@@ -21,7 +18,10 @@ def main():
     spec = importlib.util.spec_from_file_location("demo_settings", QUERY_ROOT / "knowledge/core/settings.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    settings = module.Settings()
+    settings = module.get_settings()
+    from pymilvus import DataType, MilvusClient
+    from redis import Redis
+
     os.environ["MILVUS_URL"] = settings.milvus_url
     os.environ["BGE_M3_PATH"] = settings.bge_m3_path
     os.environ["BGE_DEVICE"] = settings.bge_device
