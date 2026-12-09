@@ -1,0 +1,17 @@
+{
+  "version": "DEMO-20261209",
+  "description": "虚构店铺规则与演示商品使用说明，用于本地 AI 客服问答、来源校验和缓存测试。",
+  "documents": [
+    {"file": "policies/01-return-policy.md", "kind": "policy", "item_name": "模拟店铺退货规则", "intent": "return_policy", "question": "商品有质量问题退货，运费谁承担？"},
+    {"file": "policies/02-refund-policy.md", "kind": "policy", "item_name": "模拟店铺退款政策", "intent": "refund_policy", "question": "退款申请审核通过后，一般多久能到账？"},
+    {"file": "policies/03-shipping-policy.md", "kind": "policy", "item_name": "模拟店铺配送政策", "intent": "shipping_policy", "question": "店铺满多少钱包邮？"},
+    {"file": "policies/04-platform-rules.md", "kind": "policy", "item_name": "模拟店铺平台规则", "intent": "platform_rule", "question": "企业电子发票需要提供什么信息？"},
+    {"file": "policies/05-shopping-faq.md", "kind": "policy", "item_name": "模拟店铺购物问答", "intent": "general_ecommerce_info", "question": "没有选择订单卡片时，可以先向客服咨询哪些规则？"},
+    {"file": "manuals/06-SKU10001-phone.md", "kind": "manual", "product_id": "SKU10001", "item_name": "iPhone 15 Pro 256G 远峰蓝", "intent": "general_ecommerce_info", "question": "iPhone 15 Pro 256G 远峰蓝怎么连接蓝牙配件？"},
+    {"file": "manuals/07-SKU10002-kettle.md", "kind": "manual", "product_id": "SKU10002", "item_name": "小米恒温电热水壶 3", "intent": "general_ecommerce_info", "question": "小米恒温电热水壶 3 第一次怎么使用？"},
+    {"file": "manuals/08-SKU10003-warmer.md", "kind": "manual", "product_id": "SKU10003", "item_name": "暖火暖宝宝贴 20片装", "intent": "general_ecommerce_info", "question": "暖火暖宝宝贴 20片装的说明书里，开封后可以重复使用吗？"},
+    {"file": "manuals/09-SKU10004-watch.md", "kind": "manual", "product_id": "SKU10004", "item_name": "Apple Watch Series 9 GPS 45mm", "intent": "general_ecommerce_info", "question": "Apple Watch Series 9 GPS 45mm 怎么连接手机？"},
+    {"file": "manuals/10-SKU10005-air-fryer.md", "kind": "manual", "product_id": "SKU10005", "item_name": "美的空气炸锅 5L", "intent": "general_ecommerce_info", "question": "美的空气炸锅 5L 的说明书里，炸篮怎么清洗？"},
+    {"file": "manuals/11-SKU10006-mouse.md", "kind": "manual", "product_id": "SKU10006", "item_name": "罗技 MX Master 3S 鼠标", "intent": "general_ecommerce_info", "question": "罗技 MX Master 3S 鼠标怎么连接蓝牙？"}
+  ]
+}

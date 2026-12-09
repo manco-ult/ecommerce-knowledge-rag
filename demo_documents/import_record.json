@@ -1,0 +1,136 @@
+{
+  "version": "DEMO-20261209",
+  "imported_at": "2026-12-09T08:27:23.623373+00:00",
+  "embedding_dimension": 1024,
+  "documents": [
+    {
+      "file": "policies/01-return-policy.md",
+      "kind": "policy",
+      "item_name": "模拟店铺退货规则",
+      "intent": "return_policy",
+      "question": "商品有质量问题退货，运费谁承担？",
+      "collection": "kb_policies_v1",
+      "document_id": "e40b80ba9e57ca9b4a256ec6f7d4182fc3ce320ef6470717a793f305b7cada52",
+      "chunk_count": 2
+    },
+    {
+      "file": "policies/02-refund-policy.md",
+      "kind": "policy",
+      "item_name": "模拟店铺退款政策",
+      "intent": "refund_policy",
+      "question": "退款申请审核通过后，一般多久能到账？",
+      "collection": "kb_policies_v1",
+      "document_id": "61626fc0c0fd20f86b6697db1fdafd02ae629c66c7449feca9b5d5d7f8341b4f",
+      "chunk_count": 2
+    },
+    {
+      "file": "policies/03-shipping-policy.md",
+      "kind": "policy",
+      "item_name": "模拟店铺配送政策",
+      "intent": "shipping_policy",
+      "question": "店铺满多少钱包邮？",
+      "collection": "kb_policies_v1",
+      "document_id": "ac8013afd374dfd4ae5374998a30ce8138444d4a855717a7c5d557dacfa80a6e",
+      "chunk_count": 2
+    },
+    {
+      "file": "policies/04-platform-rules.md",
+      "kind": "policy",
+      "item_name": "模拟店铺平台规则",
+      "intent": "platform_rule",
+      "question": "企业电子发票需要提供什么信息？",
+      "collection": "kb_policies_v1",
+      "document_id": "47c5558ad0af11966914a9e5088697029b9ddc74aef324ff50464406eade7d8d",
+      "chunk_count": 2
+    },
+    {
+      "file": "policies/05-shopping-faq.md",
+      "kind": "policy",
+      "item_name": "模拟店铺购物问答",
+      "intent": "general_ecommerce_info",
+      "question": "没有选择订单卡片时，可以先向客服咨询哪些规则？",
+      "collection": "kb_policies_v1",
+      "document_id": "8ad32e934d46cf72890095336dcdb106cd7bc5861a40e3065887be5b4494e860",
+      "chunk_count": 1
+    },
+    {
+      "file": "manuals/06-SKU10001-phone.md",
+      "kind": "manual",
+      "product_id": "SKU10001",
+      "item_name": "iPhone 15 Pro 256G 远峰蓝",
+      "intent": "general_ecommerce_info",
+      "question": "iPhone 15 Pro 256G 远峰蓝怎么连接蓝牙配件？",
+      "collection": "kb_chunks",
+      "document_id": "0a4275e497059ebd45fb8a8bd18aa3ec3a09a62e92e8dc15472c44d3935b5b48",
+      "chunk_count": 1
+    },
+    {
+      "file": "manuals/07-SKU10002-kettle.md",
+      "kind": "manual",
+      "product_id": "SKU10002",
+      "item_name": "小米恒温电热水壶 3",
+      "intent": "general_ecommerce_info",
+      "question": "小米恒温电热水壶 3 第一次怎么使用？",
+      "collection": "kb_chunks",
+      "document_id": "ad67994c1269150dd6faddefebb6feabc4f100c78c55fb96e607a603ee75210b",
+      "chunk_count": 1
+    },
+    {
+      "file": "manuals/08-SKU10003-warmer.md",
+      "kind": "manual",
+      "product_id": "SKU10003",
+      "item_name": "暖火暖宝宝贴 20片装",
+      "intent": "general_ecommerce_info",
+      "question": "暖火暖宝宝贴 20片装的说明书里，开封后可以重复使用吗？",
+      "collection": "kb_chunks",
+      "document_id": "d09463113fcc7dabae2e0b81e9e6e8f5cb07f032877fd6112c80deab0bfc02c8",
+      "chunk_count": 1
+    },
+    {
+      "file": "manuals/09-SKU10004-watch.md",
+      "kind": "manual",
+      "product_id": "SKU10004",
+      "item_name": "Apple Watch Series 9 GPS 45mm",
+      "intent": "general_ecommerce_info",
+      "question": "Apple Watch Series 9 GPS 45mm 怎么连接手机？",
+      "collection": "kb_chunks",
+      "document_id": "ca018e6603258f8a8c45ba7fed5b30346ac17bc67395e7e91f800db404021f83",
+      "chunk_count": 1
+    },
+    {
+      "file": "manuals/10-SKU10005-air-fryer.md",
+      "kind": "manual",
+      "product_id": "SKU10005",
+      "item_name": "美的空气炸锅 5L",
+      "intent": "general_ecommerce_info",
+      "question": "美的空气炸锅 5L 的说明书里，炸篮怎么清洗？",
+      "collection": "kb_chunks",
+      "document_id": "9aa42c3e9d5bf76c0b3828f4a258ff32a03d6cb3a65c4b89dfe9b4813b284cb9",
+      "chunk_count": 1
+    },
+    {
+      "file": "manuals/11-SKU10006-mouse.md",
+      "kind": "manual",
+      "product_id": "SKU10006",
+      "item_name": "罗技 MX Master 3S 鼠标",
+      "intent": "general_ecommerce_info",
+      "question": "罗技 MX Master 3S 鼠标怎么连接蓝牙？",
+      "collection": "kb_chunks",
+      "document_id": "57dbc648b8b94295635cffc5022940526ed3472c78f2c208b4d1a33611ab61ea",
+      "chunk_count": 1
+    }
+  ],
+  "item_names": {
+    "collection": "kb_item_names",
+    "names": [
+      "Apple Watch Series 9 GPS 45mm",
+      "iPhone 15 Pro 256G 远峰蓝",
+      "小米恒温电热水壶 3",
+      "暖火暖宝宝贴 20片装",
+      "罗技 MX Master 3S 鼠标",
+      "美的空气炸锅 5L"
+    ],
+    "count": 6
+  },
+  "invalidated_cache_keys": 0
+}

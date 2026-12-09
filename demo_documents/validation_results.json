@@ -1,0 +1,284 @@
+{
+  "checked_at": "2026-12-09T08:30:55.004111+00:00",
+  "method": "real knowledge API via TestClient; real LLM, BGE, Milvus, reranker and Redis",
+  "collection_rows": {
+    "kb_policies_v1": 9,
+    "kb_chunks": 6,
+    "kb_item_names": 6
+  },
+  "results": [
+    {
+      "question": "商品有质量问题退货，运费谁承担？",
+      "intent": "return_policy",
+      "history": [],
+      "expected_document": "policies/01-return-policy.md",
+      "http_status": 200,
+      "message_id": "corpus-check-1",
+      "outcome": "answered",
+      "answer": "商品经售后核实确实存在质量问题时，退货运费由商家承担。您可以提供故障现象、商品照片或视频，售后确认后会提供退回方式；为便于报销，请保留寄件凭证和支付记录。若故障尚未核实，需要先登记情况。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:ce704991c49aacea23ab9a2e55b6f28cc4626358342f2ee269bed75a5fd97cb2",
+          "label": "# 模拟测试店铺退货与换货规则"
+        },
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:eff36099ac0cc1cf76660ddeb431cb92ab35ca498a4e94ab6c8295441441974c",
+          "label": "# 模拟测试店铺配送与物流规则"
+        }
+      ]
+    },
+    {
+      "question": "退款申请审核通过后，一般多久能到账？",
+      "intent": "refund_policy",
+      "history": [],
+      "expected_document": "policies/02-refund-policy.md",
+      "http_status": 200,
+      "message_id": "corpus-check-2",
+      "outcome": "answered",
+      "answer": "退款申请审核通过并完成退款发起后，款项一般在一至三个工作日内按原支付渠道退回。实际到账时间还取决于支付渠道的处理情况。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:06d5f29895fa9aae624b5f0d87b64adfa11a1a708371eb71ba24b7a6b1f2d709",
+          "label": "# 模拟测试店铺退款申请与到账规则"
+        }
+      ]
+    },
+    {
+      "question": "店铺满多少钱包邮？",
+      "intent": "shipping_policy",
+      "history": [],
+      "expected_document": "policies/03-shipping-policy.md",
+      "http_status": 200,
+      "message_id": "corpus-check-3",
+      "outcome": "answered",
+      "answer": "本店普通地区基础配送费为6元，单笔订单商品实付金额满99元即可免基础配送费（包邮）。特殊地区或大件商品的配送费用以订单结算信息为准。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:eff36099ac0cc1cf76660ddeb431cb92ab35ca498a4e94ab6c8295441441974c",
+          "label": "# 模拟测试店铺配送与物流规则"
+        }
+      ]
+    },
+    {
+      "question": "企业电子发票需要提供什么信息？",
+      "intent": "platform_rule",
+      "history": [],
+      "expected_document": "policies/04-platform-rules.md",
+      "http_status": 200,
+      "message_id": "corpus-check-4",
+      "outcome": "answered",
+      "answer": "开具企业电子发票需要提供企业名称和纳税人识别号。开票金额会依据实际订单支付记录核实，信息核实后两个工作日内处理开票申请。当前演示业务接口尚未提供开票操作，实际申请、发票下载和抬头修改需由后续人工服务处理。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:182dd95369e5948285541e7d8543876b63813188612c26ba45a460d6a287ebdd",
+          "label": "# 模拟测试店铺平台服务与发票规则"
+        }
+      ]
+    },
+    {
+      "question": "没有选择订单卡片时，可以先向客服咨询哪些规则？",
+      "intent": "general_ecommerce_info",
+      "history": [],
+      "expected_document": "policies/05-shopping-faq.md",
+      "http_status": 200,
+      "message_id": "corpus-check-5",
+      "outcome": "answered",
+      "answer": "没有选择订单卡片或商品卡片时，可以先咨询一般退货、退款、配送和平台规则。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:edf9a0f799297d34acec37fce0b5699b7e0cf70c22c3e1851e88f23e700d4362",
+          "label": "# 模拟测试店铺购物与客服使用常见问题"
+        }
+      ]
+    },
+    {
+      "question": "iPhone 15 Pro 256G 远峰蓝怎么连接蓝牙配件？",
+      "intent": "general_ecommerce_info",
+      "history": [],
+      "expected_document": "manuals/06-SKU10001-phone.md",
+      "http_status": 200,
+      "message_id": "corpus-check-6",
+      "outcome": "answered",
+      "answer": "连接蓝牙配件时，请先让配件进入配对模式，然后在手机的蓝牙设置中选择该配件名称。如果连接失败，可以检查配件是否可用、距离是否合适，并尝试关闭后重新开启蓝牙功能。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_chunks:81c62ba559dd131327a957767daf9bb14d4bee4acfe787aec4e5dfb7931b7850",
+          "label": "# 模拟测试使用说明——iPhone 15 Pro 256G 远峰蓝"
+        }
+      ]
+    },
+    {
+      "question": "小米恒温电热水壶 3 第一次怎么使用？",
+      "intent": "general_ecommerce_info",
+      "history": [],
+      "expected_document": "manuals/07-SKU10002-kettle.md",
+      "http_status": 200,
+      "message_id": "corpus-check-7",
+      "outcome": "answered",
+      "answer": "首次使用前，请先清洗壶体内部，并保持壶体外部与底座干燥。加水时，水量应在壶内最低和最高水位标记之间；盖好壶盖后，将水壶平稳放在配套底座上，接通电源，再选择烧水功能。水沸腾后，等待设备结束加热再取壶倒水；倒水时握住手柄并留意蒸汽。底座和电气连接部位要保持干燥，壶内装水后再启动加热。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_chunks:c0b17f5a7971a5112a4a5ed4a4820dc519ca925ca6930ee20a283e49a06622a4",
+          "label": "# 模拟测试使用说明——小米恒温电热水壶 3"
+        }
+      ]
+    },
+    {
+      "question": "暖火暖宝宝贴 20片装的说明书里，开封后可以重复使用吗？",
+      "intent": "general_ecommerce_info",
+      "history": [],
+      "expected_document": "manuals/08-SKU10003-warmer.md",
+      "http_status": 200,
+      "message_id": "corpus-check-8",
+      "outcome": "answered",
+      "answer": "不可以。该暖宝宝贴为一次性使用的发热贴，开封接触空气后逐渐发热，发热结束后不能通过微波炉、热水或其他外部加热方式重复激活，因此开封后不可重复使用。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_chunks:0aee5c85eb09cadb1fd4788eaff4c144f5bafaff2e562620d666d2e01aa71ce9",
+          "label": "# 模拟测试使用说明——暖火暖宝宝贴 20片装"
+        }
+      ]
+    },
+    {
+      "question": "Apple Watch Series 9 GPS 45mm 怎么连接手机？",
+      "intent": "general_ecommerce_info",
+      "history": [],
+      "expected_document": "manuals/09-SKU10004-watch.md",
+      "http_status": 200,
+      "message_id": "corpus-check-9",
+      "outcome": "answered",
+      "answer": "连接手机时，请先给手表和手机补充电量，打开手机的蓝牙和无线网络，将手表靠近手机，在手机的配对应用中开始添加设备，按屏幕提示完成识别和设置。配对期间请保持两台设备靠近。如果手机无法连接手表，可检查两台设备电量、距离和蓝牙开关，并按设备提示重新连接。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_chunks:b67bacbc543e702f07c6a5ebfa0b938b14999378afad25f65cd65ac7cb356f97",
+          "label": "# 模拟测试使用说明——Apple Watch Series 9 GPS 45mm"
+        }
+      ]
+    },
+    {
+      "question": "美的空气炸锅 5L 的说明书里，炸篮怎么清洗？",
+      "intent": "general_ecommerce_info",
+      "history": [],
+      "expected_document": "manuals/10-SKU10005-air-fryer.md",
+      "http_status": 200,
+      "message_id": "corpus-check-10",
+      "outcome": "answered",
+      "answer": "清洗炸篮前请先断开电源并等待设备冷却。取出炸篮和可拆卸部件，用柔软的清洁工具和适合餐具的清洁剂清洗，冲洗后充分晾干再装回。注意保护炸篮表面涂层，避免用尖锐金属工具刮擦。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_chunks:a69b022b5ff4cd2b6c50000933bb8cdd8749e04a79004d3bb84d24651a8c3d70",
+          "label": "# 模拟测试使用说明——美的空气炸锅 5L"
+        }
+      ]
+    },
+    {
+      "question": "罗技 MX Master 3S 鼠标怎么连接蓝牙？",
+      "intent": "general_ecommerce_info",
+      "history": [],
+      "expected_document": "manuals/11-SKU10006-mouse.md",
+      "http_status": 200,
+      "message_id": "corpus-check-11",
+      "outcome": "answered",
+      "answer": "连接罗技 MX Master 3S 鼠标蓝牙的步骤：先打开鼠标电源，在底部设备通道按钮选择需要的通道，按住配对按钮直到指示灯进入配对闪烁状态；随后在电脑的蓝牙设备设置中选择添加鼠标，按系统提示完成配对。若连接失败，可核对电脑蓝牙开关、鼠标电量、距离以及该通道是否已连接另一台设备，再尝试重新配对。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_chunks:9c0513f5460d9bc784c2d695a1cead08fa8ee9a4136a43fa8fe62b294d7cbe5f",
+          "label": "# 模拟测试使用说明——罗技 MX Master 3S 鼠标"
+        }
+      ]
+    },
+    {
+      "question": "商品没有坏，七天无理由退货运费谁承担？",
+      "intent": "return_policy",
+      "history": [],
+      "expected_document": "policies/01-return-policy.md",
+      "http_status": 200,
+      "message_id": "corpus-check-12",
+      "outcome": "answered",
+      "answer": "商品没有质量问题、因不喜欢或不再需要而申请七天无理由退货时，退货运费由消费者承担。原订单免配送费只是寄出时的优惠，不能据此免除退回运费；本模拟店铺也未配置运费险，无法承诺保险赔付。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:ce704991c49aacea23ab9a2e55b6f28cc4626358342f2ee269bed75a5fd97cb2",
+          "label": "# 模拟测试店铺退货与换货规则"
+        },
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:eff36099ac0cc1cf76660ddeb431cb92ab35ca498a4e94ab6c8295441441974c",
+          "label": "# 模拟测试店铺配送与物流规则"
+        }
+      ]
+    },
+    {
+      "question": "那运费呢？",
+      "intent": "return_policy",
+      "history": [
+        {
+          "role": "user",
+          "text": "商品有质量问题，准备退货"
+        }
+      ],
+      "expected_document": "policies/01-return-policy.md",
+      "http_status": 200,
+      "message_id": "corpus-check-13",
+      "outcome": "answered",
+      "answer": "商品有质量问题时，经售后核实后，退货运费由商家承担。建议您保留寄件凭证和支付记录，以便报销；同时可提供故障现象、商品照片或视频，售后确认后会告知退回方式。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:ce704991c49aacea23ab9a2e55b6f28cc4626358342f2ee269bed75a5fd97cb2",
+          "label": "# 模拟测试店铺退货与换货规则"
+        },
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:eff36099ac0cc1cf76660ddeb431cb92ab35ca498a4e94ab6c8295441441974c",
+          "label": "# 模拟测试店铺配送与物流规则"
+        }
+      ]
+    },
+    {
+      "question": "那运费呢？",
+      "intent": "return_policy",
+      "history": [
+        {
+          "role": "user",
+          "text": "我要七天无理由退货，商品没有质量问题"
+        }
+      ],
+      "expected_document": "policies/01-return-policy.md",
+      "http_status": 200,
+      "message_id": "corpus-check-14",
+      "outcome": "answered",
+      "answer": "您说的是七天无理由退货、商品没有质量问题的情况：退货运费由您（消费者）承担。原订单免配送费只是寄出时的优惠，无理由退回时仍需承担退回运费；本店也未配置运费险，无法承诺保险赔付。",
+      "sources": [
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:ce704991c49aacea23ab9a2e55b6f28cc4626358342f2ee269bed75a5fd97cb2",
+          "label": "# 模拟测试店铺退货与换货规则"
+        },
+        {
+          "kind": "document",
+          "ref": "kb_policies_v1:eff36099ac0cc1cf76660ddeb431cb92ab35ca498a4e94ab6c8295441441974c",
+          "label": "# 模拟测试店铺配送与物流规则"
+        }
+      ]
+    }
+  ],
+  "source_audit": {
+    "verified_source_references": 18,
+    "cases_with_expected_document": 14,
+    "cases_total": 14
+  }
+}
