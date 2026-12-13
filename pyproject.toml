@@ -12,5 +12,7 @@ dependencies = [
 [project.optional-dependencies]
 retrieval = ["pymilvus>=2.5.5,<2.6", "pymilvus-model>=0.3.4,<0.4", "FlagEmbedding>=1.3,<2"]
 
+demo-import = ["langchain-text-splitters>=0.3,<2", "beautifulsoup4>=4.12,<5"]
+
 [tool.uv]
 package = false

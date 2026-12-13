@@ -1,0 +1,25 @@
+[project]
+name = "knowledge-import-backend"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "httpx>=0.28,<1",
+    "langchain-text-splitters>=0.3,<2",
+    "pymilvus>=2.5,<3",
+    "python-dotenv>=1,<2",
+    "beautifulsoup4>=4.12,<5",
+    "FlagEmbedding==1.4.2",
+    "transformers==5.20.1",
+    "torch==2.13.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cuda", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

@@ -9,7 +9,7 @@ from pathlib import Path
 
 CORPUS = Path(__file__).resolve().parent
 QUERY_ROOT = CORPUS.parent
-IMPORT_ROOT = QUERY_ROOT.parent / "knowledge-import-backend"
+IMPORT_ROOT = QUERY_ROOT / "knowledge-import-backend"
 
 
 def main():
