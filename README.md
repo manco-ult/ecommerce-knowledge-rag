@@ -7,7 +7,17 @@
 - `knowledge/` 包含查询 API、检索和回答编排。
 - `knowledge-import-backend/` 包含文档解析、切片、向量化与入库代码。
 - `demo_documents/` 提供 5 篇模拟政策和 6 篇模拟商品手册。
-- 需要客服前端、会话和业务数据时，参见配套项目 `ecommerce-support-agent` 的 [启动说明](../ecommerce-support-agent/README.md)。纯政策查询可以单独运行。
+- 需要客服前端、会话和业务数据时，参见配套项目 `ecommerce-support-agent` 的 [启动说明](https://github.com/manco-ult/ecommerce-support-agent#本地启动)。纯政策查询可以单独运行。
+
+## 知识检索界面
+
+![独立知识库页面展示退货运费问题、引用的退换货规则以及检索和回答阶段](docs/images/rag.png)
+
+图中回答来自模拟退换货规则。检索服务返回引用来源，页面展开了“检索店铺规则”和“基于证据生成回答”两个阶段。
+
+截图使用[独立演示页](knowledge/front/chat.html)和本地临时适配器，将旧版页面的请求转到 `POST /v1/knowledge/query`。当前服务不托管该旧版页面。可按下方[验收步骤](#验收与缓存演示)在接口文档中复现同一查询，或使用配套客服前端体验实时进度。
+
+默认请求返回 JSON。设置请求头 `Accept: text/event-stream` 后，接口通过 `progress` 推送阶段信息，完成引用校验后通过 `done` 返回答案与来源。流内错误通过 `error` 返回。
 
 ## 本地启动
 
@@ -35,14 +45,14 @@ uv run --no-sync uvicorn knowledge.app:app --host 127.0.0.1 --port 8001
 1. 打开 [健康检查](http://127.0.0.1:8001/health)。在 [接口文档](http://127.0.0.1:8001/docs) 点击 **Authorize**，填写本地 Knowledge 令牌。
 2. 在 `POST /v1/knowledge/query` 提交下方请求。预期 `outcome` 为 `answered`，并有文档引用。
 3. 将 `message_id` 改为 `demo-2` 后重复请求。检索键相同时可复用 Redis 文档证据。回答阶段仍会调用模型。比较冷查询和重复命中时，记录模型是否已预热及测试环境。
-4. 连接中台后，可以从客服页面发送空气炸锅商品卡片，询问“说明书里炸篮怎么清洗？”，查看对应引用。
+4. 连接中台后，可以从客服页面发送空气炸锅商品卡片，询问“说明书里炸篮怎么清洗？”，在客服页面查看回答，在知识接口的 `sources` 字段核对引用。
 
 ```json
 {
   "message_id": "demo-1",
   "session_id": "demo",
   "sender_id": "u1001",
-  "query": "商品有质量问题退货，运费谁承担？",
+  "query": "商品有质量问题退货，运费谁承担？需要保留哪些凭证？",
   "intents": ["return_policy"],
   "focused_object": null,
   "recent_messages": []
